@@ -21,3 +21,18 @@ jobs:
       - run: cargo clippy --workspace --all-targets --all-features -- -D warnings
       - run: cargo test --workspace --all-features
       - run: node --check crates/coldfront-ui/src/auth.js
+
+  coatcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.97.1
+      - uses: Swatinem/rust-cache@v2
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.1
+      - run: cargo install topcoat-cli --version 0.4.0 --locked --root .tools
+      - run: cargo install coatcheck --version 0.2.0 --locked --root .tools
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+      - run: ./scripts/test-coatcheck

@@ -1,0 +1,13 @@
+#!/usr/bin/env sh
+set -eu
+
+workspace_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+coatcheck_bin="$workspace_dir/.tools/bin/coatcheck"
+
+if [ ! -x "$coatcheck_bin" ]; then
+  printf '%s\n' "Run ./scripts/bootstrap first."
+  exit 1
+fi
+
+cd "$workspace_dir"
+exec "$coatcheck_bin" test "$@"

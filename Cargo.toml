@@ -13,7 +13,7 @@ rust-version = "1.95"
 version = "0.1.0"
 
 [workspace.dependencies]
-coatcheck = "0.1.0"
+coatcheck = "0.2.0"
 coldfront-ui = { path = "crates/coldfront-ui" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 topcoat = "0.4.0"
