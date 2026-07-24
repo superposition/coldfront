@@ -1,0 +1,35 @@
+#!/usr/bin/env sh
+set -eu
+
+workspace_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+topcoat_bin="$workspace_dir/.tools/bin/topcoat"
+
+if [ ! -x "$topcoat_bin" ]; then
+  printf '%s\n' "Run ./scripts/bootstrap first."
+  exit 1
+fi
+
+cd "$workspace_dir"
+
+if [ -f "$workspace_dir/.env.local" ]; then
+  set -a
+  . "$workspace_dir/.env.local"
+  set +a
+fi
+
+cleanup() {
+  kill "$coldfront_pid" "$coatcheck_pid" 2>/dev/null || true
+}
+
+trap cleanup EXIT INT TERM
+
+HOST=127.0.0.1 PORT=3000 "$topcoat_bin" dev --package coldfront &
+coldfront_pid=$!
+
+HOST=127.0.0.1 PORT=3001 "$topcoat_bin" dev --package coldfront-coatcheck &
+coatcheck_pid=$!
+
+printf '%s\n' "Cold Front      http://127.0.0.1:3000"
+printf '%s\n' "Coatcheck       http://127.0.0.1:3001"
+
+wait

@@ -1,0 +1,26 @@
+[workspace]
+resolver = "3"
+members = [
+    "apps/coldfront",
+    "crates/coldfront-ui",
+    "tools/coldfront-coatcheck",
+]
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+rust-version = "1.95"
+version = "0.1.0"
+
+[workspace.dependencies]
+coatcheck = "0.1.0"
+coldfront-ui = { path = "crates/coldfront-ui" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+topcoat = "0.4.0"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = "warn"
+pedantic = "warn"

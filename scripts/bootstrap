@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+set -eu
+
+workspace_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+topcoat_bin="$workspace_dir/.tools/bin/topcoat"
+
+if [ -x "$topcoat_bin" ]; then
+  printf '%s\n' "Topcoat CLI is ready."
+  exit 0
+fi
+
+cargo install topcoat-cli \
+  --version 0.4.0 \
+  --locked \
+  --root "$workspace_dir/.tools"
+
+printf '%s\n' "Topcoat CLI installed at $topcoat_bin"
