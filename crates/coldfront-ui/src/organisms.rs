@@ -35,9 +35,9 @@ pub async fn hero_transmission() -> Result {
                 </h1>
                 <div class="cf-hero__statement">
                     <p>
-                        "The storm has a memory."
+                        "The world went white."
                         <br>
-                        "An original game in development."
+                        "You and the dog kept moving."
                     </p>
                     <div class="cf-hero__actions">
                         action_link(href: "#briefing", label: "Enter the briefing")
@@ -59,9 +59,9 @@ pub async fn hero_transmission() -> Result {
                 )
                 signal_card(
                     code: "B–09",
-                    label: "Signal",
-                    value: "WEAK",
-                    detail: "One carrier is still moving north.",
+                    label: "Companion",
+                    value: "CLOSE",
+                    detail: "His tracks are still beside yours.",
                 )
                 <p class="cf-hero__coordinates">"71°10′N / 08°42′W"</p>
             </aside>
@@ -75,23 +75,23 @@ pub async fn briefing_grid() -> Result {
         <section class="cf-briefing" id="briefing">
             <div class="cf-briefing__heading">
                 eyebrow(label: "Briefing archive")
-                <h2>"What survives the weather becomes the story."</h2>
+                <h2>"A man. His dog. The last warm trail north."</h2>
             </div>
             <div class="cf-briefing__items">
                 dispatch_item(
                     code: "01 / WORLD",
                     title: "The front is moving",
-                    summary: "The first field notes will define the place, the pressure, and what the player is fighting to preserve.",
+                    summary: "Every mile erases the road behind you. Shelter, warmth, and the next safe crossing are never guaranteed.",
                 )
                 dispatch_item(
-                    code: "02 / SYSTEMS",
-                    title: "Rules before promises",
-                    summary: "Gameplay, platform, and release details will appear here only after they are real.",
+                    code: "02 / COMPANION",
+                    title: "Trust is the survival system",
+                    summary: "Read his posture, share what you carry, and earn the decisions that keep both of you alive.",
                 )
                 dispatch_item(
                     code: "03 / DISPATCH",
                     title: "Keep the channel open",
-                    summary: "This archive is ready to grow into development notes, playtest calls, and world transmissions.",
+                    summary: "Field reports, playtest calls, and transmissions will chart the route as the game takes shape.",
                 )
             </div>
         </section>
@@ -104,11 +104,11 @@ pub async fn field_footer() -> Result {
         <footer class="cf-field-footer" id="contact">
             <div>
                 eyebrow(label: "End transmission")
-                <p class="cf-field-footer__call">"Stay close to the signal."</p>
+                <p class="cf-field-footer__call">"Bring him home."</p>
             </div>
             <div class="cf-field-footer__meta">
                 wordmark()
-                <p>"Original game / In development"</p>
+                <p>"Companion survival story / In development"</p>
                 <p>"Cold Front © 2026"</p>
             </div>
         </footer>
