@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+set -eu
+
+output_dir="${1:-dist}"
+cargo run --locked -p coldfront-static -- "$output_dir"

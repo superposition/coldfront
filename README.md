@@ -43,6 +43,26 @@ Topcoat rebuilds and reloads each server when Rust or component files change.
 ./scripts/check
 ```
 
+## Export for GitHub Pages
+
+Cold Front can be built as a static site without running the Topcoat server:
+
+```sh
+./scripts/export-pages
+python3 -m http.server 8000 --directory dist
+```
+
+Open <http://127.0.0.1:8000> to inspect the same production components that
+will be published. The export writes relative asset links, so it works from a
+GitHub Pages project path such as `https://superposition.github.io/coldfront/`.
+Generated files stay in the ignored `dist/` directory.
+
+The [`Pages` workflow](.github/workflows/pages.yml) exports and deploys the site
+after changes reach `main`. In the repository's **Settings → Pages** screen,
+select **GitHub Actions** as the source once. Authentication is optional; add a
+repository Actions variable named `CLERK_PUBLISHABLE_KEY` only when the Clerk
+application accepts the GitHub Pages domain.
+
 The initial component glossary is in
 [`docs/COMPONENTS.md`](docs/COMPONENTS.md), and the proposed product/design
 sequence is in [`docs/PLAN.md`](docs/PLAN.md). The Storybook-to-Coatcheck
