@@ -12,7 +12,7 @@ use crate::{
 pub async fn command_header() -> Result {
     view! {
         <header class="cf-command-header">
-            <a href="/" class="cf-command-header__brand">wordmark()</a>
+            <a href="./" class="cf-command-header__brand">wordmark()</a>
             <nav class="cf-command-header__nav" aria-label="Primary navigation">
                 <a href="#signal">"Mission"</a>
                 <a href="#briefing">"Intel"</a>

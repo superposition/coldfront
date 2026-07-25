@@ -324,6 +324,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "coldfront-static"
+version = "0.1.0"
+dependencies = [
+ "coldfront-ui",
+ "tokio",
+ "topcoat",
+]
+
+[[package]]
 name = "coldfront-ui"
 version = "0.1.0"
 dependencies = [

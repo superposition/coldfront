@@ -4,6 +4,7 @@ members = [
     "apps/coldfront",
     "crates/coldfront-ui",
     "tools/coldfront-coatcheck",
+    "tools/coldfront-static",
 ]
 
 [workspace.package]
