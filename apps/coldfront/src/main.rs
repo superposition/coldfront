@@ -30,7 +30,7 @@ async fn root_layout(slot: Slot<'_>) -> Result {
                 <meta name="viewport" content="width=device-width, initial-scale=1">
                 <meta
                     name="description"
-                    content="Cold Front — a fictional Arctic espionage game about a burned agent, a loyal dog, and one last extraction."
+                    content="Cold Front — a fictional Arctic espionage game about a burned agent, a compromised channel, and one impossible extraction."
                 >
                 <title>"Cold Front — Your cover is blown"</title>
                 <meta

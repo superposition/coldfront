@@ -37,7 +37,7 @@ pub async fn hero_transmission() -> Result {
                     <p>
                         "Your cover is blown."
                         <br>
-                        "The dog knows the extraction route."
+                        "The intercept contains the extraction route."
                     </p>
                     <div class="cf-hero__actions">
                         action_link(href: "#briefing", label: "Open mission dossier")
@@ -59,9 +59,9 @@ pub async fn hero_transmission() -> Result {
                 )
                 signal_card(
                     code: "B–09",
-                    label: "Asset K–9",
-                    value: "LOYAL",
-                    detail: "He carries the only clean route to extraction.",
+                    label: "One-time cipher",
+                    value: "VALID",
+                    detail: "Use it once. The Directorate will burn it on contact.",
                 )
                 <p class="cf-hero__coordinates">"71°10′N / 08°42′W"</p>
             </aside>
@@ -75,18 +75,18 @@ pub async fn briefing_grid() -> Result {
         <section class="cf-briefing" id="briefing">
             <div class="cf-briefing__heading">
                 eyebrow(label: "Declassified mission dossier")
-                <h2>"One burned agent. One loyal dog. Seventy-two hours to stop the handoff."</h2>
+                <h2>"One burned agent. One compromised channel. Seventy-two hours to stop the handoff."</h2>
             </div>
             <div class="cf-briefing__items">
                 dispatch_item(
                     code: "01 / OBJECTIVE",
-                    title: "Recover the Black Ledger",
-                    summary: "A dead station transmitted one final coordinate. Reach it before the Directorate erases the evidence.",
+                    title: "Intercept the courier",
+                    summary: "A dead station transmitted one final coordinate. Reach the exchange before the Directorate erases the evidence.",
                 )
                 dispatch_item(
                     code: "02 / COUNTERINTEL",
                     title: "Trust nobody on the channel",
-                    summary: "Every voice may be compromised. Read the dog's reactions before you follow an order.",
+                    summary: "Every voice may be compromised. Verify the code phrase before you follow an order.",
                 )
                 dispatch_item(
                     code: "03 / EXTRACTION",
@@ -104,7 +104,7 @@ pub async fn field_footer() -> Result {
         <footer class="cf-field-footer" id="contact">
             <div>
                 eyebrow(label: "Final directive")
-                <p class="cf-field-footer__call">"Get the ledger out. Bring the dog home."</p>
+                <p class="cf-field-footer__call">"Break the handoff. Burn the channel. Disappear."</p>
             </div>
             <div class="cf-field-footer__meta">
                 wordmark()
