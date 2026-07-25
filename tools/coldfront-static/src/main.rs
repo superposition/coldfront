@@ -50,9 +50,9 @@ async fn render_page(clerk_publishable_key: &str) -> topcoat::Result<String> {
                 <meta name="viewport" content="width=device-width, initial-scale=1">
                 <meta
                     name="description"
-                    content="Cold Front — a survival story about a man, his dog, and the last warm trail north."
+                    content="Cold Front — a fictional Arctic espionage game about a burned agent, a compromised channel, and one impossible extraction."
                 >
-                <title>"Cold Front — The storm has a memory"</title>
+                <title>"Cold Front — Your cover is blown"</title>
                 <meta
                     name="clerk-publishable-key"
                     content=(clerk_publishable_key)
@@ -66,7 +66,7 @@ async fn render_page(clerk_publishable_key: &str) -> topcoat::Result<String> {
                     data-state="loading"
                     aria-live="polite"
                 >
-                    <button type="button" disabled="">"Loading access…"</button>
+                    <button type="button" disabled="">"Opening secure channel…"</button>
                 </div>
                 landing_shell()
                 <script type="module" src="assets/auth.js"></script>
@@ -89,7 +89,9 @@ mod tests {
         assert!(html.contains(r#"href="assets/coldfront.css""#));
         assert!(html.contains(r#"src="assets/auth.js""#));
         assert!(html.contains(r#"href="./""#));
-        assert!(html.contains("The world went white."));
+        assert!(html.contains("Your cover is blown."));
         assert!(!html.contains("_topcoat"));
+        assert!(!html.to_ascii_lowercase().contains("dog"));
+        assert!(!html.to_ascii_lowercase().contains("ledger"));
     }
 }

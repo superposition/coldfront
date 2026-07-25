@@ -1,6 +1,11 @@
 /target
 /dist
 /.tools
+/node_modules
+/.coatcheck
+/playwright-report
+/test-results
+/tools/tophat-testing
 .DS_Store
 .env
 .env.*

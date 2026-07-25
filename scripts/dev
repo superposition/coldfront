@@ -23,13 +23,13 @@ cleanup() {
 
 trap cleanup EXIT INT TERM
 
-HOST=127.0.0.1 PORT=3000 "$topcoat_bin" dev --package coldfront &
+HOST=127.0.0.1 PORT=3100 "$topcoat_bin" dev --package coldfront &
 coldfront_pid=$!
 
-HOST=127.0.0.1 PORT=3001 "$topcoat_bin" dev --package coldfront-coatcheck &
+HOST=127.0.0.1 PORT=3101 "$topcoat_bin" dev --package coldfront-coatcheck &
 coatcheck_pid=$!
 
-printf '%s\n' "Cold Front      http://127.0.0.1:3000"
-printf '%s\n' "Coatcheck       http://127.0.0.1:3001"
+printf '%s\n' "Cold Front      http://127.0.0.1:3100"
+printf '%s\n' "Coatcheck       http://127.0.0.1:3101"
 
 wait

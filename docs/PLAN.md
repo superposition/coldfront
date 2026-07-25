@@ -42,7 +42,6 @@ game-specific stories and styling remain here. The parity roadmap includes:
 - Per-story routes and URL-controlled args/globals
 - A reusable manager shell and neutral workbench CSS
 - A `coatcheck dev` CLI with Topcoat hot reload
-- HTML snapshots
 - Actions and browser interaction checks
 - Accessibility checks
-- Screenshot baselines
+- Screenshot review artifacts without pixel-baseline coupling

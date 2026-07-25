@@ -3,15 +3,32 @@ set -eu
 
 workspace_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 topcoat_bin="$workspace_dir/.tools/bin/topcoat"
+coatcheck_bin="$workspace_dir/.tools/bin/coatcheck"
 
-if [ -x "$topcoat_bin" ]; then
-  printf '%s\n' "Topcoat CLI is ready."
-  exit 0
+if [ ! -x "$topcoat_bin" ]; then
+  cargo install topcoat-cli \
+    --version 0.4.0 \
+    --locked \
+    --root "$workspace_dir/.tools"
 fi
 
-cargo install topcoat-cli \
-  --version 0.4.0 \
-  --locked \
-  --root "$workspace_dir/.tools"
+printf '%s\n' "Topcoat CLI is ready at $topcoat_bin"
 
-printf '%s\n' "Topcoat CLI installed at $topcoat_bin"
+if [ ! -x "$coatcheck_bin" ]; then
+  cargo install coatcheck \
+    --version 0.2.0 \
+    --locked \
+    --root "$workspace_dir/.tools"
+fi
+
+printf '%s\n' "Coatcheck CLI is ready at $coatcheck_bin"
+
+cd "$workspace_dir"
+bun install --frozen-lockfile
+
+chromium_path=$(bun -e "import { chromium } from '@playwright/test'; process.stdout.write(chromium.executablePath())")
+if [ ! -x "$chromium_path" ]; then
+  bunx playwright install chromium
+fi
+
+printf '%s\n' "Bun and Chromium dependencies are ready."

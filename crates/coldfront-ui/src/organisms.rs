@@ -14,11 +14,11 @@ pub async fn command_header() -> Result {
         <header class="cf-command-header">
             <a href="./" class="cf-command-header__brand">wordmark()</a>
             <nav class="cf-command-header__nav" aria-label="Primary navigation">
-                <a href="#signal">"Signal"</a>
-                <a href="#briefing">"Briefing"</a>
-                <a href="#contact">"Contact"</a>
+                <a href="#signal">"Mission"</a>
+                <a href="#briefing">"Intel"</a>
+                <a href="#contact">"Dead drop"</a>
             </nav>
-            signal_chip(label: "Transmission open")
+            signal_chip(label: "Secure channel live")
         </header>
     }
 }
@@ -28,40 +28,40 @@ pub async fn hero_transmission() -> Result {
     view! {
         <section class="cf-hero" id="signal">
             <div class="cf-hero__main">
-                eyebrow(label: "Field transmission 001")
+                eyebrow(label: "Eyes only / Operation Cold Front")
                 <h1 class="cf-hero__title">
                     <span>"COLD"</span>
                     <span class="cf-hero__title-ice">"FRONT"</span>
                 </h1>
                 <div class="cf-hero__statement">
                     <p>
-                        "The world went white."
+                        "Your cover is blown."
                         <br>
-                        "You and the dog kept moving."
+                        "The intercept contains the extraction route."
                     </p>
                     <div class="cf-hero__actions">
-                        action_link(href: "#briefing", label: "Enter the briefing")
+                        action_link(href: "#briefing", label: "Open mission dossier")
                         action_link(
                             href: "#contact",
-                            label: "Track the signal",
+                            label: "Trace the dead drop",
                             tone: ActionTone::Quiet,
                         )
                     </div>
                 </div>
             </div>
-            <aside class="cf-hero__rail" aria-label="Field conditions">
-                <p class="cf-hero__rail-label">"CURRENT CONDITIONS"</p>
+            <aside class="cf-hero__rail" aria-label="Live intelligence">
+                <p class="cf-hero__rail-label">"LIVE INTELLIGENCE"</p>
                 signal_card(
                     code: "N–71",
-                    label: "Visibility",
+                    label: "Satellite cover",
                     value: "04%",
-                    detail: "Whiteout protocol remains in effect.",
+                    detail: "The whiteout is hiding you from orbital surveillance.",
                 )
                 signal_card(
                     code: "B–09",
-                    label: "Companion",
-                    value: "CLOSE",
-                    detail: "His tracks are still beside yours.",
+                    label: "One-time cipher",
+                    value: "VALID",
+                    detail: "Use it once. The Directorate will burn it on contact.",
                 )
                 <p class="cf-hero__coordinates">"71°10′N / 08°42′W"</p>
             </aside>
@@ -74,24 +74,24 @@ pub async fn briefing_grid() -> Result {
     view! {
         <section class="cf-briefing" id="briefing">
             <div class="cf-briefing__heading">
-                eyebrow(label: "Briefing archive")
-                <h2>"A man. His dog. The last warm trail north."</h2>
+                eyebrow(label: "Declassified mission dossier")
+                <h2>"One burned agent. One compromised channel. Seventy-two hours to stop the handoff."</h2>
             </div>
             <div class="cf-briefing__items">
                 dispatch_item(
-                    code: "01 / WORLD",
-                    title: "The front is moving",
-                    summary: "Every mile erases the road behind you. Shelter, warmth, and the next safe crossing are never guaranteed.",
+                    code: "01 / OBJECTIVE",
+                    title: "Intercept the courier",
+                    summary: "A dead station transmitted one final coordinate. Reach the exchange before the Directorate erases the evidence.",
                 )
                 dispatch_item(
-                    code: "02 / COMPANION",
-                    title: "Trust is the survival system",
-                    summary: "Read his posture, share what you carry, and earn the decisions that keep both of you alive.",
+                    code: "02 / COUNTERINTEL",
+                    title: "Trust nobody on the channel",
+                    summary: "Every voice may be compromised. Verify the code phrase before you follow an order.",
                 )
                 dispatch_item(
-                    code: "03 / DISPATCH",
-                    title: "Keep the channel open",
-                    summary: "Field reports, playtest calls, and transmissions will chart the route as the game takes shape.",
+                    code: "03 / EXTRACTION",
+                    title: "Cross before the sky clears",
+                    summary: "The storm is your cover. When the satellites return, every road north becomes a kill zone.",
                 )
             </div>
         </section>
@@ -103,12 +103,12 @@ pub async fn field_footer() -> Result {
     view! {
         <footer class="cf-field-footer" id="contact">
             <div>
-                eyebrow(label: "End transmission")
-                <p class="cf-field-footer__call">"Bring him home."</p>
+                eyebrow(label: "Final directive")
+                <p class="cf-field-footer__call">"Break the handoff. Burn the channel. Disappear."</p>
             </div>
             <div class="cf-field-footer__meta">
                 wordmark()
-                <p>"Companion survival story / In development"</p>
+                <p>"Fictional espionage game / In development"</p>
                 <p>"Cold Front © 2026"</p>
             </div>
         </footer>

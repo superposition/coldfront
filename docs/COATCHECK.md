@@ -42,7 +42,11 @@ and global toolbar controls provide
 
 ## What works now
 
-- Seven selectable stories across atoms, molecules, and organisms
+- Twenty-two registered stories across foundations, atoms, molecules,
+  organisms, and product scenes
+- Four card-system playgrounds: companion, resource, route, and generic decision
+- Four state matrices for the same card families
+- One combined field-choice scene with companion, supplies, and route selection
 - Live string and variant controls in a persistent bottom panel
 - Prop name, Rust type, control type, default, source, and purpose
 - Wide (1280), tablet (768), and mobile (393) scenes
@@ -51,6 +55,11 @@ and global toolbar controls provide
 - Reset all args
 - Registry validation for duplicate stories and props
 - Container-aware responsive previews
+- Versioned JSON manifest at `/__coatcheck/manifest.json`
+- Runner-compatible query frames at `/__coatcheck/frame?story={story_id}`
+- Stable human-facing frames at `/__coatcheck/frame/{story_id}`
+- Pointer, keyboard, disabled, and reduced-motion checks using stable selectors
+- PNG review artifacts without pixel baselines
 
 ## Why it does not reload
 
@@ -72,10 +81,21 @@ The next order should follow the same value curve as Storybook:
 2. Story IDs and args encoded in the URL for shareable states
 3. Save current args as a named Rust story
 4. Actions panel for emitted events
-5. Interaction scripts with step-by-step results
-6. Render, accessibility, and screenshot checks
+5. More interaction scripts with step-by-step results
+6. Broader render and accessibility checks
 
 Storybook treats every rendered story as a basic render test and adds
 interaction scripts for stateful behavior. Coatcheck should take the same path
 after the live story/args loop is stable:
 [Storybook testing model](https://storybook.js.org/docs/writing-tests).
+
+## Manifest adapter boundary
+
+Cold Front converts its static `Catalog` into Coatcheck’s version-1 JSON wire
+contract in one `manifest_adapter` module inside the host. The current
+Coatcheck 0.2 runner constructs query-based frame URLs, so the manifest keeps
+`/__coatcheck/frame?story=…` as its machine contract. The host also exposes the
+clearer direct path form for people and project-specific tests.
+
+If the 0.2 contract later gains path templates, only this adapter and the query
+compatibility route need to change; the catalog and component renderers do not.

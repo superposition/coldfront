@@ -155,11 +155,17 @@ pub mod shadow {
 pub mod motion {
     use super::{DesignToken, Motion};
 
+    pub const PRESS: DesignToken<Motion> = DesignToken::new("--cf-motion-press", "120ms");
     pub const QUICK: DesignToken<Motion> = DesignToken::new("--cf-motion-quick", "160ms");
     pub const BASE: DesignToken<Motion> = DesignToken::new("--cf-motion-base", "180ms");
     pub const STANDARD_EASE: DesignToken<Motion> = DesignToken::new("--cf-ease-standard", "ease");
+    pub const EASE_OUT: DesignToken<Motion> =
+        DesignToken::new("--cf-ease-out", "cubic-bezier(0.23, 1, 0.32, 1)");
+    pub const EASE_IN_OUT: DesignToken<Motion> =
+        DesignToken::new("--cf-ease-in-out", "cubic-bezier(0.77, 0, 0.175, 1)");
 
-    pub const ALL: &[DesignToken<Motion>] = &[QUICK, BASE, STANDARD_EASE];
+    pub const ALL: &[DesignToken<Motion>] =
+        &[PRESS, QUICK, BASE, STANDARD_EASE, EASE_OUT, EASE_IN_OUT];
 }
 
 /// All token families in one iterable registry.
