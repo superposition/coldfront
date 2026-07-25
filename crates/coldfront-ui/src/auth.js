@@ -35,13 +35,13 @@ function loadScript(src, attributes = {}) {
 async function startClerk() {
   if (!root) return;
   if (!publishableKey) {
-    showUnavailable("Access not configured");
+    showUnavailable("Channel not configured");
     return;
   }
 
   const encodedDomain = publishableKey.split("_")[2];
   if (!encodedDomain) {
-    showUnavailable("Access unavailable");
+    showUnavailable("Channel unavailable");
     return;
   }
 
@@ -78,7 +78,7 @@ async function startClerk() {
 
     const signIn = document.createElement("button");
     signIn.type = "button";
-    signIn.textContent = "Crew access";
+    signIn.textContent = "Agent access";
     signIn.addEventListener("click", () => window.Clerk.openSignIn());
     root.appendChild(signIn);
   }
@@ -90,5 +90,5 @@ async function startClerk() {
 }
 
 startClerk().catch(() => {
-  showUnavailable("Access unavailable");
+  showUnavailable("Channel unavailable");
 });
