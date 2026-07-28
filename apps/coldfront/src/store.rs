@@ -213,6 +213,9 @@ impl CommerceStore {
         category: &str,
         sort: &str,
     ) -> Result<Vec<Product>, StoreError> {
+        if self.environment == "production" {
+            return Ok(Vec::new());
+        }
         let mut products = match &self.backend {
             Backend::Memory(state) => state.read().await.products.clone(),
             Backend::Postgres(pool) => {
@@ -313,6 +316,9 @@ impl CommerceStore {
     }
 
     pub async fn add_item(&self, cart_id: Uuid, product_id: Uuid) -> Result<(), StoreError> {
+        if !self.checkout_enabled() {
+            return Err(StoreError::CheckoutDisabled);
+        }
         match &self.backend {
             Backend::Memory(state) => {
                 let mut state = state.write().await;
@@ -942,8 +948,11 @@ async fn insert_audit(
 
 #[cfg(test)]
 mod tests {
-    use super::{CommerceStore, StoreError};
-    use crate::domain::{OrderState, ShippingAddress};
+    use std::sync::Arc;
+
+    use super::{Backend, CommerceStore, MemoryState, StoreError};
+    use crate::domain::{OrderState, Product, ShippingAddress};
+    use tokio::sync::RwLock;
     use uuid::Uuid;
 
     fn address() -> ShippingAddress {
@@ -1011,6 +1020,30 @@ mod tests {
         assert!(matches!(
             store.approve_label(&order.public_id).await,
             Err(StoreError::InvalidState)
+        ));
+    }
+
+    #[tokio::test]
+    async fn production_hides_seeded_rows_and_rejects_cart_writes() {
+        let store = CommerceStore {
+            environment: "production".to_owned(),
+            backend: Backend::Memory(Arc::new(RwLock::new(MemoryState {
+                products: Product::staging_fixtures(),
+                ..MemoryState::default()
+            }))),
+        };
+        let product_id = Product::staging_fixtures()[0].id;
+
+        assert!(
+            store
+                .products("", "", "field-order")
+                .await
+                .expect("catalog lookup")
+                .is_empty()
+        );
+        assert!(matches!(
+            store.add_item(Uuid::new_v4(), product_id).await,
+            Err(StoreError::CheckoutDisabled)
         ));
     }
 }
