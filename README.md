@@ -1,6 +1,6 @@
 # Cold Front
 
-Cold Front is a game website built in Rust with
+Cold Front is a fictional espionage game and field-gear storefront built in Rust with
 [Topcoat](https://github.com/tokio-rs/topcoat) and Tokio. It presents a
 fictional Arctic espionage mission: intercept the courier, verify every
 transmission, and reach extraction before satellite cover returns.
@@ -22,6 +22,13 @@ standalone [`coatcheck`](https://github.com/superposition/coatcheck) crate;
 Coatcheck stays product-neutral while Cold Front owns its components, stories,
 and visual language.
 
+The commerce surfaces install provider-neutral source from the separate
+[`topcoat-blocks`](https://github.com/superposition/topcoat-blocks) registry.
+Cold Front owns all product data, pricing, cart state, payment policy,
+fulfillment decisions, and gritty styling. See
+[`docs/COMMERCE.md`](docs/COMMERCE.md) for the staging boundary and release
+gates.
+
 ## Start both servers
 
 ```sh
@@ -36,6 +43,7 @@ and visual language.
 Then open:
 
 - Cold Front: <http://127.0.0.1:3100>
+- Field gear: <http://127.0.0.1:3100/shop>
 - Coatcheck: <http://127.0.0.1:3101>
 - Coatcheck manifest: <http://127.0.0.1:3101/__coatcheck/manifest.json>
 - Direct story frame: `http://127.0.0.1:3101/__coatcheck/frame/{story_id}`
@@ -88,8 +96,24 @@ workbench model is documented in [`docs/COATCHECK.md`](docs/COATCHECK.md).
 
 This checkout is linked to its own Clerk development application. Local keys
 live only in ignored `.env.local`; never add them to stories, snapshots, or
-source. Login will use official ClerkJS in the browser and verified Clerk
-session JWTs at the Rust boundary.
+source. Official ClerkJS provides optional public-site sign-in. The current
+non-production operator simulator is not authorized by that client-side
+control; server-side Clerk JWT and role verification remains a release gate.
+
+## Commerce staging
+
+Local development uses fictional in-memory inventory unless `DATABASE_URL` is
+set. Railway staging attaches Postgres, runs the embedded migration, and seeds
+the same fictional catalog. Shipping, tax, direct-USDC confirmation, and USPS
+labels are explicit fixtures: no real money or postage is requested.
+
+```sh
+cp .env.example .env.local
+./scripts/dev
+```
+
+Container and Railway configuration live in [`Dockerfile`](Dockerfile) and
+[`railway.toml`](railway.toml).
 
 ## Framework note
 
@@ -108,6 +132,7 @@ workspace toolchain is pinned separately for reproducible builds.
 - [Coatcheck browser checks](coatcheck/README.md)
 - [Documentation](docs/README.md)
   - [Component glossary](docs/COMPONENTS.md)
+  - [Commerce boundary](docs/COMMERCE.md)
   - [Coatcheck integration](docs/COATCHECK.md)
   - [Product plan](docs/PLAN.md)
 - [Workspace scripts](scripts/README.md)

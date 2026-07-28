@@ -7,6 +7,13 @@ rust-version.workspace = true
 
 [dependencies]
 topcoat.workspace = true
+topcoat-blocks.workspace = true
+
+[build-dependencies]
+topcoat = { version = "0.4.0", default-features = false, features = [
+    "icon-iconify",
+    "tailwind",
+] }
 
 [lints]
 workspace = true

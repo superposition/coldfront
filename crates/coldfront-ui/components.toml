@@ -1,0 +1,69 @@
+# Topcoat UI install state. Managed by `topcoat ui`.
+version = 1
+components_dir = "src/components"
+
+[theme]
+name = "neutral"
+registry = "topcoat"
+hash = "sha256:c7bdcb5ea4ff757611ba616e92178169b262be98155c06dfa2407584d51e7459"
+file = "styles.css"
+
+[registries.topcoat.components.badge]
+hash = "sha256:ee86a6d59d019450aad3274da752d9ad490885d58edf434c56a95f4afdaaa95e"
+file = "src/components/badge.rs"
+
+[registries.topcoat.components.button]
+hash = "sha256:8dcc9609183d0a51138c7a15de06d5525388f25a3958071fab25b96efaa2b160"
+file = "src/components/button.rs"
+
+[registries.topcoat.components.card]
+hash = "sha256:f7baecc0a71b59126d311ac504c36a14fa98d438d18230b807f10f7e976a30b7"
+file = "src/components/card.rs"
+
+[registries.topcoat.components.input]
+hash = "sha256:7769330ae511769c1c50b39c75b7475b676af9072d2156398762cf505a3bf306"
+file = "src/components/input.rs"
+
+[registries.topcoat.components.label]
+hash = "sha256:cd8e7569717c82abad745f0586f03fbc759e6000988a82c8dce15182a409d0d6"
+file = "src/components/label.rs"
+
+[registries.topcoat.components.progress]
+hash = "sha256:4234a867cf267c07e0f31431ff67c530dcfdebe66a4aa2b923be690a8d630262"
+file = "src/components/progress.rs"
+
+[registries.topcoat.components.select]
+hash = "sha256:5d6bc5c890c12fad1b004569212b6bb83fda3a1e2bd5da261225845419dfbc85"
+file = "src/components/select.rs"
+
+[registries.topcoat-blocks.components.cart_line_item]
+hash = "sha256:81a3de7ea8706a0cfb8f35c08e6dd62379109d521f696725c68f4e82ee2bd065"
+file = "src/components/cart_line_item.rs"
+
+[registries.topcoat-blocks.components.catalog_filter_bar]
+hash = "sha256:990de7bf7006f3411888a5990dbca10b85783f166daf371f5ce75b848fb71010"
+file = "src/components/catalog_filter_bar.rs"
+
+[registries.topcoat-blocks.components.order_receipt]
+hash = "sha256:a6c1a5d5f66b7ba104f8bc0b4d39b61614d066849ed1f6f406a865aaca2c6f4e"
+file = "src/components/order_receipt.rs"
+
+[registries.topcoat-blocks.components.order_totals]
+hash = "sha256:668eaa092724bfcb92d521a21c9ced5fcfb8fca2aeac28d27fb15ac8309181f2"
+file = "src/components/order_totals.rs"
+
+[registries.topcoat-blocks.components.payment_route_selector]
+hash = "sha256:5a1071f608986339df78ed4d0d96cba76a4967e6d6ae8cc318aa422ab2c02589"
+file = "src/components/payment_route_selector.rs"
+
+[registries.topcoat-blocks.components.payment_status]
+hash = "sha256:a4b99f945c4db9e4669d9c5b6ae495c00db93cdc95257db64dc78c097d67f3d4"
+file = "src/components/payment_status.rs"
+
+[registries.topcoat-blocks.components.product_card]
+hash = "sha256:27c3ead6008504a769103aef2657d89626d3b60085eb9c9accac110ac320fc90"
+file = "src/components/product_card.rs"
+
+[registries.topcoat-blocks.components.shipping_address_form]
+hash = "sha256:4705242c0f96865efa318349cf2aa8e2070a2f264b26e67c57b223ebc3eff67e"
+file = "src/components/shipping_address_form.rs"

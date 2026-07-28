@@ -14,9 +14,9 @@ pub async fn command_header() -> Result {
         <header class="cf-command-header">
             <a href="./" class="cf-command-header__brand">wordmark()</a>
             <nav class="cf-command-header__nav" aria-label="Primary navigation">
-                <a href="#signal">"Mission"</a>
-                <a href="#briefing">"Intel"</a>
-                <a href="#contact">"Dead drop"</a>
+                <a href="/shop">"Field gear"</a>
+                <a href="/cart">"Loadout"</a>
+                <a href="#briefing">"Game intel"</a>
             </nav>
             signal_chip(label: "Secure channel live")
         </header>
@@ -40,10 +40,10 @@ pub async fn hero_transmission() -> Result {
                         "The intercept contains the extraction route."
                     </p>
                     <div class="cf-hero__actions">
-                        action_link(href: "#briefing", label: "Open mission dossier")
+                        action_link(href: "/shop", label: "Enter quartermaster")
                         action_link(
-                            href: "#contact",
-                            label: "Trace the dead drop",
+                            href: "#briefing",
+                            label: "Open mission dossier",
                             tone: ActionTone::Quiet,
                         )
                     </div>
